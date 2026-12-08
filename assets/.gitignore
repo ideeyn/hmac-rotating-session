@@ -1,0 +1,5 @@
+# Keep optional diagrams/screenshots (*.png, *.svg); ignore scratch exports
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

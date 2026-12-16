@@ -1,6 +1,6 @@
-# Payload-Less Rotating HMAC Session Token (.NET 8)
+# Payload-Less Rotating HMAC Session Token (.NET 10)
 
-So, almost every backend tutorial defaults to `JWT` for authentication without asking *why*. In our `live 25k-user app`, we already validate sessions in SQL Server on every call (for instant per-device revocation and audit trails). Once you hit the DB anyway, JWT's main selling point (`stateless verification`) is gone -- leaving behind only extra complexity and potential payload-misuse footguns. So I skipped JWT libraries and built a tiny, payload-less **HMAC-SHA256** token engine with **gradual multi-key rotation**.
+So, almost every backend tutorial defaults to `JWT` for authentication without asking *why*. In a `live production app`, we already validate sessions in SQL Server on every call (for instant per-device revocation and audit trails). Once you hit the DB anyway, JWT's main selling point (`stateless verification`) is gone -- leaving behind only extra complexity and potential payload-misuse footguns. So I skipped JWT libraries and built a tiny, payload-less **HMAC-SHA256** token engine with **gradual multi-key rotation**.
 
 > This is just an architecture reference snapshot (not a runnable or maintained template). I will just focus on design decisions and security patterns. I stripped all identifiers and secrets on purpose.
 
@@ -129,5 +129,5 @@ public static string extract_token(string token)
 
 ## Repository Layout
 
-- [net8/](net8/) -- Sanitized standalone `Signature_HMAC` class and controller usage snippet.
+- [net/](net/) -- Sanitized standalone `Signature_HMAC` class and controller usage snippet.
 - [assets/](assets/) -- Optional diagrams.
